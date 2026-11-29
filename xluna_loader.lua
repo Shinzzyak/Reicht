@@ -18,6 +18,8 @@ local function Notify(text, detail)
 end
 
 local function Fetch(url)
+	-- cache-buster: executor cache HttpGet per URL; query unik paksa fetch ulang
+	url = url .. (url:find("?", 1, true) and "&" or "?") .. "cv=" .. tostring(os.time())
 	local send = request or http_request or (syn and syn.request) or (http and http.request)
 	for attempt = 1, 3 do
 		local ok, body = pcall(function()
