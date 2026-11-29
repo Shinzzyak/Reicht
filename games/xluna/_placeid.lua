@@ -5,7 +5,7 @@ return {
   [8884433153] = {slug="collect-all-pets", title="Collect All Pets!"},
   [9391468976] = {slug="jujutsu-shenanigans", title="[🎃] Jujutsu Shenanigans"},
   [10449761463] = {slug="the-strongest-battlegrounds", title="The Strongest Battlegrounds"},
-  [15532962292] = {slug="sols-rng-v2", title="Sol's RNG [ Part 2 🎃 ]"},
+  [15532962292] = {slug="sols-rng-clean", title="Sol's RNG [ Part 2 🎃 ]"},
   [15998696145] = {slug="digital-quest-digimon-worlds", title="[ZEEDEVENT]Digital Quest: Digimon Worlds"},
   [16116270224] = {slug="dandys-world", title="🌻 Dandy's World [1.0]"},
   [16732694052] = {slug="fisch", title="Fisch 🦃 [FISCHGIVING]"},

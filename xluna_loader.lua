@@ -1,7 +1,7 @@
 if not game:IsLoaded() then game.Loaded:Wait() end
 
 --[[ XLunaHUB keyless mirror — 61 games, auto PlaceId dispatch. ]]
-local BASE = "https://raw.githubusercontent.com/Shinzzyak/Reicht/refs/heads/main/games/xluna/"
+local BASE = "https://raw.githubusercontent.com/Shinzzyak/Reicht/refs/heads/main/games/xluna2/"
 local MAP_URL = BASE .. "_placeid.lua"
 
 local StarterGui = game:GetService("StarterGui")
@@ -18,8 +18,6 @@ local function Notify(text, detail)
 end
 
 local function Fetch(url)
-	-- cache-buster: executor cache HttpGet per URL; query unik paksa fetch ulang
-	url = url .. (url:find("?", 1, true) and "&" or "?") .. "cv=" .. tostring(os.time())
 	local send = request or http_request or (syn and syn.request) or (http and http.request)
 	for attempt = 1, 3 do
 		local ok, body = pcall(function()
