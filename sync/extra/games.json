@@ -12,6 +12,11 @@
     "name": "Blade Ball",
     "note": "Aeris Hub, deobfuscated (LuraphVM v14.4.2 -> loadstring dump -> hex-pool XOR). Key gate stripped: master-key hash, 24h session, key GUI, splash, expiry kick. Auto Parry, Death Slash, Time Hole, Slashes of Fury, spam, detection, dash, ESP. WindUI 1.6.66."
   },
+  "Build An AI": {
+    "id": 125668991074299,
+    "name": "Build An AI",
+    "note": "Synex loader (synex.lat) with telemetry/report senders neutralised before loadstring; payload still fetched normally. Fails loudly if upstream loader structure changes."
+  },
   "Doors": {
     "id": 2440500124,
     "name": "Doors"
