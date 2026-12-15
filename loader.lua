@@ -1,28 +1,8 @@
 if not game:IsLoaded() then
 game.Loaded:Wait()
 end
--- [[ Rscripts Risk Notice ]]
--- This script is not verified by rscripts.net. Deal with caution.
---
--- Stay safe:
---   • Never log in on unofficial Roblox sites or lookalike domains.
---   • Real Roblox links use roblox.com (check the .com ending).
---   • Treat fake Roblox login / "claim reward" pages as phishing.
--- [[ End Rscripts Risk Notice ]]
-
---[[rscripts:analytics:start]]
--- Script analytics (enabled by the creator on rscripts.net).
--- Runs in its own thread and cannot affect the script below.
-task.spawn(function()
- pcall(function()
-  loadstring(game:HttpGet("https://rscripts.net/api/telemetry/v2/client.lua?s=6b07c466494cef5d53dd1514"))()
- end)
-end)
---[[rscripts:analytics:end]]
-
--- xLuna keyless mirror (61 games, UID binding dilepas) — auto-dispatch by PlaceId
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Shinzzyak/Reicht/refs/heads/main/xluna_loader.lua"))()
 local BASE = "https://raw.githubusercontent.com/Shinzzyak/Reicht/refs/heads/main/games/"
+local OLD_BASE = BASE .. "old/"
 local GAMES = {
 [1962086868] = "Tower of Hell",
 [2440500124] = "Doors",
@@ -35,6 +15,7 @@ local GAMES = {
 [91445552037955] = "Hush",
 [119263815547952] = "Army Commander Tycoon",
 [122245938604556] = "Tongue Escape",
+[125668991074299] = "Build An AI",
 [133927229860262] = "Hush",
 [10436530264] = "Build An Ant Empire",
 [10418224975] = "TNT Mining",
@@ -93,13 +74,16 @@ if attempt < 3 then task.wait(1) end
 end
 return nil, why
 end
-if _G.__XLUNA_HANDLED then return end -- xLuna sudah ambil alih game ini
 local name = GAMES[game.GameId] or GAMES[game.PlaceId]
 if not name then
 Notify("This game is not supported yet. Open the repo issues tab for the list. PlaceId=" .. game.PlaceId .. " GameId=" .. game.GameId)
 return
 end
-local source, why = Fetch(BASE .. (name:gsub(" ", "%%20")) .. ".lua")
+local fileName = (name:gsub(" ", "%%20")) .. ".lua"
+local source, why = Fetch(BASE .. fileName)
+if not source then
+source, why = Fetch(OLD_BASE .. fileName)
+end
 if not source then
 Notify("Could not download " .. name .. ". Check your connection and try again.", why)
 return
