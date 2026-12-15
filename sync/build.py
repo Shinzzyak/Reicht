@@ -976,8 +976,13 @@ def main():
     if not os.path.isdir(games_dir):
         raise SystemExit(f"upstream games directory missing: {games_dir}")
     upstream_games = sorted(f for f in os.listdir(games_dir) if f.endswith(".lua"))
-    if not upstream_games:
-        raise SystemExit("upstream serves zero game scripts; refusing to build")
+    # Upstream may legitimately serve zero games (it emptied its All Map once),
+    # but a hub with no games at all is still a broken hub. Fail only when the
+    # build would end up empty: upstream has nothing AND extra/ has nothing.
+    extra_preview = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra", "games")
+    extra_count = len([f for f in os.listdir(extra_preview) if f.endswith(".lua")]) if os.path.isdir(extra_preview) else 0
+    if not upstream_games and extra_count == 0:
+        raise SystemExit("upstream serves zero game scripts and extra/ has none; refusing to build")
 
     # Build into a staging directory, then swap. A failed compile or a patch miss
     # leaves the repo exactly as it was, so the served files never go dark.
