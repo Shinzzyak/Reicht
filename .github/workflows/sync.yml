@@ -38,16 +38,17 @@ jobs:
       - name: Install Luau compiler
         run: |
           set -euo pipefail
-          tag=$(curl -sSf https://api.github.com/repos/luau-lang/luau/releases/latest \
-            | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
-          curl -sSfL -o /tmp/luau.zip \
-            "https://github.com/luau-lang/luau/releases/download/${tag}/luau-ubuntu.zip"
+          # Follow the official latest-release asset redirect without calling the REST API.
+          curl --fail --silent --show-error --location \
+            --retry 4 --retry-all-errors --connect-timeout 15 --max-time 120 \
+            -o "$RUNNER_TEMP/luau.zip" \
+            https://github.com/luau-lang/luau/releases/latest/download/luau-ubuntu.zip
           mkdir -p "$RUNNER_TEMP/luau"
-          unzip -oq /tmp/luau.zip -d "$RUNNER_TEMP/luau"
+          unzip -oq "$RUNNER_TEMP/luau.zip" -d "$RUNNER_TEMP/luau"
           chmod +x "$RUNNER_TEMP"/luau/*
           "$RUNNER_TEMP/luau/luau-compile" --help > /dev/null
           echo "LUAU_COMPILE=$RUNNER_TEMP/luau/luau-compile" >> "$GITHUB_ENV"
-          echo "luau ${tag} installed"
+          echo "Luau compiler installed"
 
       - name: Pull upstream and rebuild
         id: build
